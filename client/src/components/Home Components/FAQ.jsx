@@ -52,7 +52,7 @@ const faqData = [
 ]
 
 const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState(0)
+  const [openIndex, setOpenIndex] = useState(null)
 
   return (
     <section className="relative overflow-hidden py-14">

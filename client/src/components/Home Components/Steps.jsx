@@ -68,7 +68,7 @@ const stats = [
 
 const Steps = () => {
   return (
-    <section className="relative">
+    <section id="features" className="relative">
       {/* Background Glow */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute left-0 top-0 h-[220px] w-[220px] rounded-full bg-indigo-200/20 blur-3xl" />

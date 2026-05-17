@@ -123,7 +123,7 @@ const Templates = () => {
   const canPrevLgFinal = lgPage > 0
 
   return (
-    <section className="relative overflow-hidden px-4 py-14 md:px-6 md:py-16">
+    <section id="templates" className="relative overflow-hidden px-4 py-14 md:px-6 md:py-16">
       {/* Background */}
       <div className="absolute inset-0 -z-10 bg-[#fcfcff]" />
 
