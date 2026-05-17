@@ -14,8 +14,10 @@
   --font-mono: "Intel One Mono", monospace;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
-
-html, body {
+body {
   overflow-x: hidden;
 }
