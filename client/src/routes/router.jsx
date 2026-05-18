@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate, NavLink } from "react-router";
 import MainLayout from "../layouts/MainLayout";
 import AppLayout from "../layouts/AppLayout";
 import AuthLayout from "../layouts/AuthLayout";
@@ -18,6 +18,8 @@ import Downloads from "../pages/app/Downloads";
 import SavedLinks from "../pages/app/SavedLinks";
 import Settings from "../pages/app/Settings";
 import HelpSupport from "../pages/app/HelpSupport";
+import CreateResumeMain from "../components/create-resume/CreateResumeMain";
+import ResumeBuilder from "../components/create-resume/ResumeBuilder";
 
 const router = createBrowserRouter([
   {
@@ -57,7 +59,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Dashboard />,
+        element: <Navigate to="dashboard" replace />,
       },
       {
         path: "dashboard",
@@ -66,6 +68,16 @@ const router = createBrowserRouter([
       {
         path: "create-resume",
         element: <CreateResume />,
+        children: [
+          {
+            index: true,
+            element: <CreateResumeMain />,
+          },
+          {
+            path: "build",
+            element: <ResumeBuilder />,
+          },
+        ],
       },
       {
         path: "resumes",
