@@ -19,7 +19,8 @@ import SavedLinks from "../pages/app/SavedLinks";
 import Settings from "../pages/app/Settings";
 import HelpSupport from "../pages/app/HelpSupport";
 import CreateResumeMain from "../components/create-resume/CreateResumeMain";
-import ResumeBuilder from "../components/create-resume/ResumeBuilder";
+import ResumeFlow from '../components/create-resume/ResumeFlow';
+import ResumeLinkdin from "../components/create-resume/ResumeLinkdin";
 
 const router = createBrowserRouter([
   {
@@ -75,8 +76,12 @@ const router = createBrowserRouter([
           },
           {
             path: "build",
-            element: <ResumeBuilder />,
+            element: <ResumeFlow />,
           },
+          {
+            path: "linkedin",
+            element: <ResumeLinkdin />
+          }
         ],
       },
       {

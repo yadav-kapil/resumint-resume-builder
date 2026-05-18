@@ -1,20 +1,15 @@
-import PersonalDetailsForm
-from "../forms/PersonalDetailsForm";
+import PersonalDetailsForm from "../forms/PersonalDetailsForm";
 
-import SummaryForm
-from "../forms/SummaryForm";
+import SummaryForm from "../forms/SummaryForm";
 
-import ExperienceForm
-from "../forms/ExperienceForm";
+import ExperienceForm from "../forms/ExperienceForm";
 
-import EducationForm
-from "../forms/EducationForm";
+import EducationForm from "../forms/EducationForm";
 
-import SkillsForm
-from "../forms/SkillsForm";
+import SkillsForm from "../forms/SkillsForm";
 
-import ReviewForm
-from "../forms/ReviewForm";
+import ReviewForm from "../forms/ReviewForm";
+import ProjectsForm from '../forms/ProjectsForm';
 
 export const formSteps = [
   {
@@ -49,6 +44,11 @@ export const formSteps = [
 
   {
     id: 5,
+    title: "Projects",
+    component: ProjectsForm,
+  },
+  {
+    id: 6,
     title: "Review & Optimize",
     component: ReviewForm,
   },

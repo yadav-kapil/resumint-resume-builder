@@ -6,6 +6,7 @@ const steps = [
   "Work Experience",
   "Education",
   "Skills",
+  "Projects",
   "Review & Optimize",
 ];
 

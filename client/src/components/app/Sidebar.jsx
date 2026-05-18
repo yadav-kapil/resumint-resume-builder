@@ -65,7 +65,7 @@ const Sidebar = ({ isCollapsed, isOpen, onClose, onToggleCollapse }) => {
         <div className="flex h-full flex-col overflow-y-auto px-3 py-4">
         <div className="flex items-center justify-between gap-2">
           {!isCollapsed && (
-            <div className="flex items-center gap-3 overflow-hidden">
+            <NavLink to='/' className="flex items-center gap-3 overflow-hidden">
               <img
                 src={logo}
                 alt="ResumeAI"
@@ -73,9 +73,9 @@ const Sidebar = ({ isCollapsed, isOpen, onClose, onToggleCollapse }) => {
               />
 
               <h1 className="truncate text-lg font-semibold tracking-tight text-slate-950">
-                Resume<span className="text-indigo-600">AI</span>
+                Resu<span className="text-indigo-600">mint</span>
               </h1>
-            </div>
+            </NavLink>
           )}
 
           <button

@@ -1,13 +1,81 @@
+import {
+  HiLink,
+  HiSparkles,
+  HiWrenchScrewdriver,
+} from "react-icons/hi2";
+
 const SavedLinks = () => {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <p className="text-sm font-medium text-indigo-600">Saved Links</p>
-      <h2 className="mt-2 text-3xl font-semibold text-slate-950">
-        Manage shared resume links
-      </h2>
-      <p className="mt-3 text-slate-600">
-        Demo saved links page for app routing.
-      </p>
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      
+      {/* TOP STRIP */}
+
+      <div className="h-1 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500" />
+
+      <div className="p-6 md:p-8">
+        
+        {/* BADGE */}
+
+        <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold tracking-wide text-amber-700">
+          
+          <HiWrenchScrewdriver className="text-sm" />
+
+          Feature In Progress
+        </div>
+
+        {/* TITLE */}
+
+        <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 md:text-3xl">
+          Saved Resume Links are currently unavailable
+        </h2>
+
+        {/* DESCRIPTION */}
+
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+          We’re building a centralized link management system to help
+          you organize, track, and manage all your shared resume links
+          securely and efficiently.
+        </p>
+
+        {/* INFO BOX */}
+
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          
+          <div className="flex items-start gap-4">
+            
+            {/* ICON */}
+
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600">
+              <HiLink className="text-xl" />
+            </div>
+
+            {/* CONTENT */}
+
+            <div>
+              
+              <h3 className="text-sm font-semibold text-slate-900">
+                Coming Soon
+              </h3>
+
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                Public resume URLs, analytics, expiration controls,
+                recruiter sharing, custom slugs, and link management
+                tools will be available soon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* FOOTER */}
+
+        <div className="mt-6 flex items-center gap-2 text-xs font-medium text-slate-500">
+          
+          <HiSparkles className="text-sm text-indigo-500" />
+
+          Smart resume sharing and link management features are under
+          development.
+        </div>
+      </div>
     </section>
   );
 };

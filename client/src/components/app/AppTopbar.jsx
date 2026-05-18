@@ -42,7 +42,7 @@ const AppTopbar = ({ isSidebarOpen, onMenuClick }) => {
 
             <div className="hidden text-left sm:block">
               <p className="text-sm font-semibold leading-5 text-slate-950">
-                Aman Verma
+                User
               </p>
               <p className="text-xs font-medium text-indigo-600">
                 Premium Plan

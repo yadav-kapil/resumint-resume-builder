@@ -1,6 +1,7 @@
 import { RiSparkling2Line } from "react-icons/ri";
 import { HiArrowRight } from "react-icons/hi";
 import { PiMagicWand } from "react-icons/pi";
+import { NavLink } from 'react-router';
 
 const Hero = () => {
   return (
@@ -39,7 +40,7 @@ const Hero = () => {
           <span className="bg-gradient-to-r from-indigo-600 to-pink-400 bg-clip-text text-transparent">
             professional resume
           </span>{" "}
-          in minutes with AI
+          in minutes
         </h1>
 
         {/* Description */}
@@ -50,10 +51,10 @@ const Hero = () => {
 
         {/* CTA Buttons */}
         <div className="z-[1] mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          <button className="group flex items-center justify-center gap-2 rounded-md bg-indigo-600 px-6 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:bg-indigo-700 cursor-pointer">
+          <NavLink to='/app/create-resume' className="group flex items-center justify-center gap-2 rounded-md bg-indigo-600 px-6 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:bg-indigo-700 cursor-pointer">
             <PiMagicWand className="text-lg transition-transform duration-200 group-hover:rotate-12" />
             Generate Resume
-          </button>
+          </NavLink>
 
           <button className="flex items-center justify-center gap-2 rounded-md border border-indigo-600 px-6 py-3 text-[15px] font-medium text-indigo-600 transition-all duration-200 hover:bg-indigo-50/50 cursor-pointer">
             <RiSparkling2Line className="text-base" />

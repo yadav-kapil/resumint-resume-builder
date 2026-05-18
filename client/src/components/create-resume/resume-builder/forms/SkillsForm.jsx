@@ -17,12 +17,21 @@ const skillSuggestions = [
   "TypeScript",
 ];
 
+const normalizeCategorizedSkills = (categorizedSkills) =>
+  Array.isArray(categorizedSkills)
+    ? categorizedSkills.map((item) => ({
+        title: item.title || item.category || "",
+        skills: Array.isArray(item.skills)
+          ? item.skills
+          : Array.isArray(item.items)
+          ? item.items
+          : [],
+      }))
+    : [];
+
 const SkillsForm = () => {
-  const { resumeData, setResumeData } = useResume();
-
-  /* TOGGLE */
-
-  const [skillsCategory, setSkillsCategory] = useState(false);
+  const { resumeData, setResumeData, skillsCategory, setSkillsCategory } =
+    useResume();
 
   /* INPUTS */
 
@@ -34,9 +43,13 @@ const SkillsForm = () => {
 
   /* DATA */
 
-  const simpleSkills = resumeData.skills.simple;
+  const simpleSkills = Array.isArray(resumeData.skills.simple)
+    ? resumeData.skills.simple
+    : [];
 
-  const categorizedSkills = resumeData.skills.categorized;
+  const categorizedSkills = normalizeCategorizedSkills(
+    resumeData.skills.categorized,
+  );
 
   /* ----------------------------- */
   /* SIMPLE SKILLS */
@@ -81,7 +94,9 @@ const SkillsForm = () => {
 
     if (
       !trimmedCategory ||
-      categorizedSkills.some((item) => item.category === trimmedCategory)
+      categorizedSkills.some(
+        (item) => item.title.toLowerCase() === trimmedCategory.toLowerCase(),
+      )
     )
       return;
 
@@ -92,12 +107,12 @@ const SkillsForm = () => {
         ...prev.skills,
 
         categorized: [
-          ...prev.skills.categorized,
+          ...normalizeCategorizedSkills(prev.skills.categorized),
 
           {
-            category: trimmedCategory,
+            title: trimmedCategory,
 
-            items: [],
+            skills: [],
           },
         ],
       },
@@ -113,7 +128,7 @@ const SkillsForm = () => {
       skills: {
         ...prev.skills,
 
-        categorized: prev.skills.categorized.filter(
+        categorized: normalizeCategorizedSkills(prev.skills.categorized).filter(
           (_, i) => i !== categoryIndex,
         ),
       },
@@ -131,13 +146,18 @@ const SkillsForm = () => {
 
     if (!trimmedSkill) return;
 
-    const updatedCategorized = [...categorizedSkills];
+    const category = categorizedSkills[categoryIndex];
 
-    const category = updatedCategorized[categoryIndex];
+    if (!category || category.skills.includes(trimmedSkill)) return;
 
-    if (category.items.includes(trimmedSkill)) return;
-
-    category.items.push(trimmedSkill);
+    const updatedCategorized = categorizedSkills.map((item, index) =>
+      index === categoryIndex
+        ? {
+            ...item,
+            skills: [...item.skills, trimmedSkill],
+          }
+        : item,
+    );
 
     setResumeData((prev) => ({
       ...prev,
@@ -157,11 +177,14 @@ const SkillsForm = () => {
   };
 
   const handleRemoveCategorySkill = (categoryIndex, skillToRemove) => {
-    const updatedCategorized = [...categorizedSkills];
-
-    updatedCategorized[categoryIndex].items = updatedCategorized[
-      categoryIndex
-    ].items.filter((skill) => skill !== skillToRemove);
+    const updatedCategorized = categorizedSkills.map((item, index) =>
+      index === categoryIndex
+        ? {
+            ...item,
+            skills: item.skills.filter((skill) => skill !== skillToRemove),
+          }
+        : item,
+    );
 
     setResumeData((prev) => ({
       ...prev,
@@ -192,8 +215,7 @@ const SkillsForm = () => {
         },
       }));
     } else {
-
-    /* CATEGORY → SIMPLE */
+      /* CATEGORY → SIMPLE */
       setResumeData((prev) => ({
         ...prev,
 
@@ -417,14 +439,14 @@ const SkillsForm = () => {
           <div className="mt-6 space-y-4">
             {categorizedSkills.map((category, categoryIndex) => (
               <div
-                key={category.category}
+                key={`${category.title}-${categoryIndex}`}
                 className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
               >
                 {/* TOP */}
 
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-slate-800">
-                    {category.category}
+                    {category.title}
                   </h3>
 
                   <button onClick={() => handleRemoveCategory(categoryIndex)}>
@@ -471,7 +493,7 @@ const SkillsForm = () => {
                 {/* ITEMS */}
 
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {category.items.map((skill) => (
+                  {category.skills.map((skill) => (
                     <div
                       key={skill}
                       className="

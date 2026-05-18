@@ -5,9 +5,9 @@ export const ResumeContext = createContext();
 
 const ResumeContextProvider = ({ children }) => {
   const [currentStep, setCurrentStep] = useState(0);
-
+  const [buildState, setBuildState] = useState("build");
   const [resumeData, setResumeData] = useState(initialResumeData);
-
+  const [skillsCategory, setSkillsCategory] = useState(false);
 
   return (
     <ResumeContext.Provider
@@ -16,6 +16,10 @@ const ResumeContextProvider = ({ children }) => {
         setCurrentStep,
         resumeData,
         setResumeData,
+        buildState,
+        setBuildState,
+        skillsCategory,
+        setSkillsCategory
       }}
     >
       {children}

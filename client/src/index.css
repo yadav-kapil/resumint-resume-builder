@@ -21,3 +21,56 @@ html {
 body {
   overflow-x: hidden;
 }
+
+.resume-a4-page {
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 14mm 15mm;
+}
+
+.resume-a4-page * {
+  box-sizing: border-box;
+}
+
+.resume-page-break-avoid {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .resume-a4-page,
+  .resume-a4-page * {
+    visibility: visible;
+  }
+
+  .resume-preview-shell,
+  .resume-preview-scale {
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .resume-a4-page {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0 !important;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
